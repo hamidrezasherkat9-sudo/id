@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101d35">
+
+    <title>پنل کاربری | قرارداد آیدی</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+
+        <a href="index.html" class="logo">
+            <span class="logo-mark"></span>
+            <span>قرارداد <strong>آیدی</strong></span>
+        </a>
+
+        <nav class="nav">
+            <a href="index.html">صفحه اصلی</a>
+            <a href="services.html">ثبت درخواست</a>
+            <a href="tracking.html">پیگیری پرونده</a>
+        </nav>
+
+        <button class="btn btn-outline" id="logoutBtn">
+            خروج از حساب
+        </button>
+
+    </div>
+</header>
+
+<main class="dashboard-main">
+
+    <div class="container">
+
+        <section class="dashboard-welcome">
+            <div>
+                <span class="section-tag">USER DASHBOARD</span>
+                <h1>پنل کاربری شما</h1>
+                <p>در این بخش می‌توانید درخواست‌ها و وضعیت پرونده‌های خود را مدیریت و پیگیری کنید.</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">ک</div>
+                <div>
+                    <strong>حساب کاربری</strong>
+                    <span id="userPhone">در حال دریافت اطلاعات...</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-stats">
+
+            <div class="dashboard-stat">
+                <span class="stat-icon">▤</span>
+                <span>کل درخواست‌ها</span>
+                <strong id="totalOrders">۰</strong>
+            </div>
+
+            <div class="dashboard-stat">
+                <span class="stat-icon">◷</span>
+                <span>در حال بررسی</span>
+                <strong id="pendingOrders">۰</strong>
+            </div>
+
+            <div class="dashboard-stat">
+                <span class="stat-icon">✓</span>
+                <span>تکمیل‌شده</span>
+                <strong id="completedOrders">۰</strong>
+            </div>
+
+        </section>
+
+        <section class="dashboard-orders">
+
+            <div class="dashboard-section-head">
+                <div>
+                    <h2>درخواست‌های من</h2>
+                    <p>آخرین وضعیت درخواست‌های ثبت‌شده شما</p>
+                </div>
+
+                <a href="services.html" class="btn btn-primary">
+                    ثبت درخواست جدید
+                </a>
+            </div>
+
+            <div id="customerOrders" class="customer-orders-list">
+
+                <div class="dashboard-empty">
+                    <div class="empty-icon">▤</div>
+                    <h3>درخواستی ثبت نشده است</h3>
+                    <p>پس از ثبت درخواست، اطلاعات آن در این قسمت نمایش داده می‌شود.</p>
+                    <a href="services.html" class="btn btn-primary">
+                        ثبت اولین درخواست
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© تمامی حقوق برای قرارداد آیدی محفوظ است.</p>
+    </div>
+</footer>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

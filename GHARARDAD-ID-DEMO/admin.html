@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101d35">
+
+    <title>پنل مدیریت | قرارداد آیدی</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+
+        <a href="index.html" class="logo">
+            <span class="logo-mark"></span>
+            <span>قرارداد <strong>آیدی</strong></span>
+        </a>
+
+        <nav class="nav">
+            <a href="index.html">صفحه اصلی</a>
+            <a href="services.html">ثبت درخواست</a>
+            <a href="tracking.html">پیگیری پرونده</a>
+        </nav>
+
+        <a href="contact-requests.html" class="btn btn-outline">
+            درخواست‌های تماس
+        </a>
+
+    </div>
+</header>
+
+<main class="admin-main">
+
+    <div class="container">
+
+        <section class="admin-welcome">
+            <div>
+                <span class="section-tag">ADMINISTRATION PANEL</span>
+                <h1>پنل مدیریت سامانه</h1>
+                <p>مدیریت درخواست‌ها، بررسی پرونده‌ها و به‌روزرسانی وضعیت مشتریان</p>
+            </div>
+
+            <div class="admin-date" id="adminDate">
+                پنل مدیریت قرارداد آیدی
+            </div>
+        </section>
+
+        <!-- آمار کلی -->
+
+        <section class="admin-stats">
+
+            <div class="admin-stat">
+                <span>کل درخواست‌ها</span>
+                <strong id="adminTotalOrders">۰</strong>
+            </div>
+
+            <div class="admin-stat">
+                <span>درخواست‌های جدید</span>
+                <strong id="adminNewOrders">۰</strong>
+            </div>
+
+            <div class="admin-stat">
+                <span>در حال بررسی</span>
+                <strong id="adminReviewOrders">۰</strong>
+            </div>
+
+            <div class="admin-stat">
+                <span>تکمیل‌شده</span>
+                <strong id="adminCompletedOrders">۰</strong>
+            </div>
+
+        </section>
+
+        <!-- جدول درخواست ها -->
+
+        <section class="admin-orders-section">
+
+            <div class="admin-section-head">
+                <div>
+                    <h2>مدیریت درخواست‌ها</h2>
+                    <p>تمام درخواست‌های ثبت‌شده در سامانه</p>
+                </div>
+
+                <div class="admin-filters">
+                    <input
+                        type="text"
+                        id="adminSearch"
+                        placeholder="جستجوی نام، موبایل یا کد پیگیری..."
+                    >
+
+                    <select id="adminStatusFilter">
+                        <option value="all">همه وضعیت‌ها</option>
+                        <option value="ثبت اولیه">ثبت اولیه</option>
+                        <option value="در حال بررسی">در حال بررسی</option>
+                        <option value="نیازمند اصلاح">نیازمند اصلاح</option>
+                        <option value="تکمیل‌شده">تکمیل‌شده</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>کد پیگیری</th>
+                            <th>نام مشتری</th>
+                            <th>شماره موبایل</th>
+                            <th>نوع درخواست</th>
+                            <th>تاریخ ثبت</th>
+                            <th>وضعیت</th>
+                            <th>مدیریت</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminOrdersTable">
+
+                        <tr>
+                            <td colspan="7" class="admin-empty">
+                                هنوز درخواستی ثبت نشده است.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- فرم ویرایش سفارش -->
+
+        <section class="admin-edit-section" id="adminEditSection">
+
+            <div class="admin-section-head">
+                <div>
+                    <h2>مدیریت پرونده انتخاب‌شده</h2>
+                    <p>تغییر وضعیت و ثبت توضیحات برای مشتری</p>
+                </div>
+            </div>
+
+            <form id="adminEditForm">
+
+                <input type="hidden" id="adminEditingId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="adminEditStatus">وضعیت پرونده</label>
+
+                        <select id="adminEditStatus" required>
+                            <option value="ثبت اولیه">ثبت اولیه</option>
+                            <option value="در حال بررسی">در حال بررسی</option>
+                            <option value="نیازمند اصلاح">نیازمند اصلاح</option>
+                            <option value="تکمیل‌شده">تکمیل‌شده</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminEditNote">توضیحات برای مشتری</label>
+
+                        <textarea
+                            id="adminEditNote"
+                            rows="4"
+                            placeholder="توضیحات مربوط به وضعیت پرونده را وارد کنید..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="admin-edit-actions">
+                    <button type="submit" class="btn btn-primary">
+                        ذخیره تغییرات
+                    </button>
+
+                    <button type="button" class="btn btn-outline" id="adminCancelEdit">
+                        انصراف
+                    </button>
+                </div>
+
+                <div id="adminEditMessage" class="form-message"></div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© تمامی حقوق برای قرارداد آیدی محفوظ است.</p>
+    </div>
+</footer>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

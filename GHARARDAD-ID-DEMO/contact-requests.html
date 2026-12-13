@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101d35">
+
+    <title>مدیریت درخواست‌های تماس | قرارداد آیدی</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+
+        <a href="index.html" class="logo">
+            <span class="logo-mark"></span>
+            <span>قرارداد <strong>آیدی</strong></span>
+        </a>
+
+        <nav class="nav">
+            <a href="index.html">صفحه اصلی</a>
+            <a href="admin.html">پنل مدیریت</a>
+            <a href="services.html">ثبت درخواست</a>
+        </nav>
+
+        <a href="admin.html" class="btn btn-outline">
+            بازگشت به مدیریت
+        </a>
+
+    </div>
+</header>
+
+<main class="contact-admin-main">
+
+    <div class="container">
+
+        <section class="contact-admin-welcome">
+            <div>
+                <span class="section-tag">CALLBACK MANAGEMENT</span>
+                <h1>مدیریت درخواست‌های تماس</h1>
+                <p>مشاهده اطلاعات مشتریان و مدیریت وضعیت تماس‌های ثبت‌شده</p>
+            </div>
+
+            <button class="btn btn-primary" id="exportContactsBtn">
+                دریافت خروجی اکسل
+            </button>
+        </section>
+
+        <!-- آمار درخواست‌های تماس -->
+
+        <section class="contact-admin-stats">
+
+            <div class="contact-admin-stat">
+                <span>کل درخواست‌ها</span>
+                <strong id="contactTotal">۰</strong>
+            </div>
+
+            <div class="contact-admin-stat">
+                <span>درخواست‌های جدید</span>
+                <strong id="contactNew">۰</strong>
+            </div>
+
+            <div class="contact-admin-stat">
+                <span>در حال پیگیری</span>
+                <strong id="contactPending">۰</strong>
+            </div>
+
+            <div class="contact-admin-stat">
+                <span>تماس‌های انجام‌شده</span>
+                <strong id="contactDone">۰</strong>
+            </div>
+
+        </section>
+
+        <!-- جدول درخواست‌ها -->
+
+        <section class="contact-admin-table-section">
+
+            <div class="contact-admin-head">
+
+                <div>
+                    <h2>فهرست درخواست‌های تماس</h2>
+                    <p>اطلاعات ثبت‌شده توسط مشتریان</p>
+                </div>
+
+                <div class="contact-admin-filters">
+
+                    <input
+                        type="text"
+                        id="contactSearch"
+                        placeholder="جستجوی نام یا شماره موبایل..."
+                    >
+
+                    <select id="contactStatusFilter">
+                        <option value="all">همه وضعیت‌ها</option>
+                        <option value="جدید">جدید</option>
+                        <option value="در حال پیگیری">در حال پیگیری</option>
+                        <option value="تماس گرفته شد">تماس گرفته شد</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="contact-admin-table-wrapper">
+
+                <table class="contact-admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>نام مشتری</th>
+                            <th>شماره موبایل</th>
+                            <th>تاریخ ثبت</th>
+                            <th>وضعیت</th>
+                            <th>توضیحات</th>
+                            <th>مدیریت</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="contactRequestsTable">
+
+                        <tr>
+                            <td colspan="6" class="contact-empty">
+                                هنوز درخواستی ثبت نشده است.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- فرم ویرایش درخواست تماس -->
+
+        <section class="contact-edit-section">
+
+            <div class="contact-admin-head">
+                <div>
+                    <h2>مدیریت درخواست انتخاب‌شده</h2>
+                    <p>تغییر وضعیت تماس و ثبت یادداشت داخلی</p>
+                </div>
+            </div>
+
+            <form id="contactEditForm">
+
+                <input type="hidden" id="contactEditingId">
+
+                <div class="contact-edit-grid">
+
+                    <div class="form-group">
+                        <label for="contactEditStatus">وضعیت تماس</label>
+
+                        <select id="contactEditStatus" required>
+                            <option value="جدید">جدید</option>
+                            <option value="در حال پیگیری">در حال پیگیری</option>
+                            <option value="تماس گرفته شد">تماس گرفته شد</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactEditNote">یادداشت مدیر</label>
+
+                        <textarea
+                            id="contactEditNote"
+                            rows="4"
+                            placeholder="نتیجه تماس یا توضیحات داخلی را بنویسید..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="contact-edit-actions">
+
+                    <button type="submit" class="btn btn-primary">
+                        ذخیره تغییرات
+                    </button>
+
+                    <button type="button" class="btn btn-outline" id="contactCancelEdit">
+                        انصراف
+                    </button>
+
+                </div>
+
+                <div id="contactEditMessage" class="form-message"></div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© تمامی حقوق برای قرارداد آیدی محفوظ است.</p>
+    </div>
+</footer>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
